@@ -584,17 +584,56 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Quasi-object (Final) 3D Model Viewer */
+    /* Shared 1cm side margins for Project 2 spread pages */
+    .page.page-quasi-ref,
     .page.page-quasi-final {
       padding: 38px 1cm;
     }
 
+    .page.page-quasi-ref .page-header-title,
+    .page.page-quasi-ref .page-content,
     .page.page-quasi-final .page-header-title,
     .page.page-quasi-final .page-content {
       padding-left: calc(44px - 1cm);
       padding-right: calc(44px - 1cm);
     }
 
+    /* Project 2 (Quasi-object) Reference 4-Up Strip */
+    .quasi-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      flex: 1;
+      min-height: 120px;
+      max-height: 240px;
+      margin: 4px 0 12px 0;
+      align-items: center;
+    }
+
+    .quasi-ref-item {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .quasi-ref-item img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      border: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    /* Quasi-object (Final) 3D Model Viewer */
     .model-container {
       flex: 1;
       min-height: 0;
@@ -774,10 +813,23 @@
       </div>
 
       <!-- PAGE 8 (Spread 3 Left): Project 2 - Quasi-object (Pg 4) -->
-      <div class="page" data-density="soft">
+      <div class="page page-quasi-ref" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 2 - Quasi-object</div>
-          <div class="image-placeholder-top">References (2" x 1")</div>
+          <div class="quasi-ref-grid">
+            <div class="quasi-ref-item">
+              <img src="images/leftpingu.png" alt="Left Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/backpingu.png" alt="Back Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/rightpingu.png" alt="Right Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/frontpingu.png" alt="Front Pingu">
+            </div>
+          </div>
           <div class="page-content">
             <p><em>*References*</em></p>
             <p><strong>Proposal:</strong></p>
@@ -1102,7 +1154,7 @@
         project2: {
           left: {
             title: "Project 2 - Quasi-object",
-            box: "References (2\" x 1\")",
+            box: "4 Reference Views",
             text: "Proposal: For this project I decided to get inspiration from my Pingu keychain who kind of looks like a cowboy sheriff. Stop motion inspiration from Pingu.",
             pg: "4"
           },
