@@ -113,6 +113,7 @@
     /* Page Body Container */
     .page-body {
       flex: 1;
+      height: calc(100% - 22px);
       display: flex;
       flex-direction: column;
       text-align: left;
@@ -123,11 +124,19 @@
     .page.cover-page {
       background: #F7F7E9 !important;
       padding: 1cm !important;
-      display: flex !important;
-      justify-content: center !important;
-      align-items: center !important;
       border: 3px double #0100ff;
       box-shadow: none !important;
+    }
+
+    /* Inner flex frame so PageFlip's display:none on .page is never overridden */
+    .page-img-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
     .cover-title-img {
@@ -144,9 +153,6 @@
     /* Page 2: Before TOC image page */
     .page.page-before-toc {
       padding: 1cm !important;
-      display: flex !important;
-      justify-content: center !important;
-      align-items: center !important;
       box-shadow: none !important;
     }
 
@@ -161,19 +167,24 @@
       filter: none !important;
     }
 
-    /* Page 5: About Me full image page */
+    /* Page 5: About Me full image page (same image size as Before TOC) */
     .page.page-aboutme-img {
       padding: 1cm !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      align-items: center !important;
       box-shadow: none !important;
+    }
+
+    .page.page-aboutme-img .page-number {
+      position: absolute;
+      bottom: -0.65cm;
+      left: 0;
+      right: 0;
+      padding-top: 0;
+      margin-top: 0;
     }
 
     .full-page-img {
       max-width: 100%;
-      max-height: calc(100% - 24px);
+      max-height: 100%;
       object-fit: contain;
       display: block;
       margin: auto;
@@ -467,19 +478,16 @@
 
     /* Mini Projects Collage Layout */
     .collage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-auto-rows: 155px;
-      gap: 12px;
-      padding: 10px 0;
-      margin-top: 8px;
       position: relative;
-      align-items: center;
-      justify-items: center;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      margin-top: 4px;
     }
 
     .collage-item {
-      position: relative;
+      position: absolute;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -488,18 +496,56 @@
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0.25s;
       cursor: pointer;
       z-index: 1;
-      width: 100%;
-      height: 100%;
+      width: 50%;
+      height: 39%;
+    }
+
+    .collage-item:nth-child(1) {
+      left: -3%;
+      top: 0%;
+      z-index: 2;
+    }
+
+    .collage-item:nth-child(2) {
+      right: -3%;
+      top: 3%;
+      z-index: 1;
+    }
+
+    .collage-item:nth-child(3) {
+      left: 3%;
+      top: 30%;
+      z-index: 3;
+    }
+
+    .collage-item:nth-child(4) {
+      right: 1%;
+      top: 33%;
+      z-index: 2;
+    }
+
+    .collage-item:nth-child(5) {
+      left: -2%;
+      bottom: 1%;
+      z-index: 4;
+    }
+
+    .collage-item:nth-child(6) {
+      right: -2%;
+      bottom: 0%;
+      z-index: 3;
     }
 
     .collage-item:hover {
-      transform: rotate(0deg) scale(1.18);
+      transform: rotate(0deg) scale(1.12);
       z-index: 25;
     }
 
     .collage-item img {
-      max-width: 90%;
-      max-height: 120px;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 225px;
       object-fit: contain;
       /* Very soft, non-harsh subtle shadow */
       filter: drop-shadow(0 3px 6px rgba(1, 0, 255, 0.1));
@@ -512,7 +558,7 @@
 
     .collage-tooltip {
       position: absolute;
-      bottom: -6px;
+      bottom: 6px;
       left: 50%;
       transform: translateX(-50%) translateY(4px);
       background: rgba(247, 247, 233, 0.95);
@@ -537,6 +583,47 @@
       visibility: visible;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Quasi-object (Final) 3D Model Viewer */
+    .page.page-quasi-final {
+      padding: 38px 1cm;
+    }
+
+    .page.page-quasi-final .page-header-title,
+    .page.page-quasi-final .page-content {
+      padding-left: calc(44px - 1cm);
+      padding-right: calc(44px - 1cm);
+    }
+
+    .model-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      padding: 0.5rem 0 0 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .model-container h2 {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #0100ff;
+      margin: 0 0 8px 0;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+      min-height: 240px;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      border: 1px solid rgba(1, 0, 255, 0.16);
+      --poster-color: transparent;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body>
@@ -550,13 +637,17 @@
 
       <!-- PAGE 1: Title Page (Cover: Only TITLE .png, centered, ~1cm sides, no shadows) -->
       <div class="page cover-page" data-density="hard">
-        <img src="images/TITLE%20.png" alt="Title" class="cover-title-img">
+        <div class="page-img-frame">
+          <img src="images/TITLE%20.png" alt="Title" class="cover-title-img">
+        </div>
       </div>
-      
-<!-- PAGE 2: Page before Table of Contents: Centered BEFORE TOC .png, ~1cm sides, no shadows-->
-    <div class="page page-before-toc" data-density="soft">
-      <img src="images/BEFORE%20TOC.png" alt="Before TOC" class="before-toc-img">
-    </div>
+
+      <!-- PAGE 2: Page before Table of Contents: Centered BEFORE TOC .png, ~1cm sides, no shadows -->
+      <div class="page page-before-toc" data-density="soft">
+        <div class="page-img-frame">
+          <img src="images/BEFORE%20TOC.png" alt="Before TOC" class="before-toc-img">
+        </div>
+      </div>
   
       <!-- PAGE 3: Table of Contents -->
       <div class="page toc-page" data-density="soft">
@@ -639,11 +730,13 @@
         </div>
         <div class="page-number">1</div>
       </div>
-<!--PAGE 5 (Spread 1 Right): About Me (Image: only aboutme-png, ~1cm sides, no shadow) -->
-<div class="page page-aboutme-img" data-density="soft">
-  <img src="images/aboutme.png" alt="full-page-img">
-  <div class="page-number">2</div>
-</div>
+      <!-- PAGE 5 (Spread 1 Right): About Me (Image: only aboutme.png, same size as Before TOC) -->
+      <div class="page page-aboutme-img" data-density="soft">
+        <div class="page-img-frame">
+          <img src="images/aboutme.png" alt="About Me" class="full-page-img">
+          <div class="page-number">2</div>
+        </div>
+      </div>
       
       <!-- PAGE 6 (Spread 2 Left): Project 1 - Uncanny Valley (Pg 2) -->
       <div class="page" data-density="soft">
@@ -695,25 +788,27 @@
       </div>
 
       <!-- PAGE 9 (Spread 3 Right): Project 2 - Quasi-object (Final) (Pg 5) -->
-      <div class="page" data-density="soft">
+      <div class="page page-quasi-final" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Quasi-object (Final)</div>
           <div class="page-content">
             <p><em>*Final*</em></p>
-            <section class="model-container">
-    <h2>3D Artifact Study</h2>
-    <model-viewer 
-        src="model/PINGU3.glb" 
-        poster="path/to/poster-image.png"
-        alt="A 3D model of a creative artifact" 
-        shadow-intensity="1" 
-        camera-controls 
-        auto-rotate 
-        ar>
-    </model-viewer>
-</section>
             <p>Detailed exploration of the Pingu cowboy concept, integrating stop-motion aesthetic principles into digital 3D/graphic composition.</p>
           </div>
+          <section class="model-container">
+            <h2>3D Artifact Study</h2>
+            <model-viewer
+              src="model/PINGU3.glb"
+              alt="A 3D model of a Pingu cowboy keychain artifact"
+              bounds="tight"
+              camera-orbit="0deg 75deg 85%"
+              min-camera-orbit="auto auto 40%"
+              shadow-intensity="1"
+              camera-controls
+              auto-rotate
+              ar>
+            </model-viewer>
+          </section>
         </div>
         <div class="page-number">5</div>
       </div>
@@ -964,6 +1059,15 @@
           }
         });
       }
+
+      // Prevent page flips when interacting with the 3D model viewer
+      document.querySelectorAll('model-viewer').forEach(viewer => {
+        ['pointerdown', 'mousedown', 'touchstart'].forEach(evtName => {
+          viewer.addEventListener(evtName, (e) => {
+            e.stopPropagation();
+          });
+        });
+      });
 
       // Data dictionary for 2-Page Hover Spreads on Table of Contents
       const tocPreviewData = {
