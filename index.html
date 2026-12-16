@@ -584,16 +584,19 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Shared 1cm side margins for Project 2 spread pages */
+    /* Shared 1cm side margins for full-width media spread pages */
     .page.page-quasi-ref,
-    .page.page-quasi-final {
+    .page.page-quasi-final,
+    .page.page-project3-video {
       padding: 38px 1cm;
     }
 
     .page.page-quasi-ref .page-header-title,
     .page.page-quasi-ref .page-content,
     .page.page-quasi-final .page-header-title,
-    .page.page-quasi-final .page-content {
+    .page.page-quasi-final .page-content,
+    .page.page-project3-video .page-header-title,
+    .page.page-project3-video .page-content {
       padding-left: calc(44px - 1cm);
       padding-right: calc(44px - 1cm);
     }
@@ -662,6 +665,36 @@
       border: 1px solid rgba(1, 0, 255, 0.16);
       --poster-color: transparent;
       pointer-events: auto;
+    }
+
+    /* Project 3 (Cont.) YouTube Video Embed */
+    .video-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      padding: 0.75rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(1, 0, 255, 0.16);
+      background: #000;
+      pointer-events: auto;
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
   </style>
 </head>
@@ -878,12 +911,23 @@
       </div>
 
       <!-- PAGE 11 (Spread 4 Right): Project 3 (Cont.) (Pg 7) -->
-      <div class="page" data-density="soft">
+      <div class="page page-project3-video" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 3 (Cont.)</div>
           <div class="page-content">
             <p>Time-based multimedia video explorations and storyboards referencing asset folders <strong>BLENDERR</strong> and <strong>dumuk</strong>.</p>
           </div>
+          <section class="video-container">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/9i2SktthHDE"
+                title="Project 3 Time Based Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </section>
         </div>
         <div class="page-number">7</div>
       </div>
@@ -1112,10 +1156,10 @@
         });
       }
 
-      // Prevent page flips when interacting with the 3D model viewer
-      document.querySelectorAll('model-viewer').forEach(viewer => {
+      // Prevent page flips when interacting with interactive embeds (3D viewer, video)
+      document.querySelectorAll('model-viewer, .video-wrapper').forEach(el => {
         ['pointerdown', 'mousedown', 'touchstart'].forEach(evtName => {
-          viewer.addEventListener(evtName, (e) => {
+          el.addEventListener(evtName, (e) => {
             e.stopPropagation();
           });
         });
@@ -1174,7 +1218,7 @@
           },
           right: {
             title: "Project 3 (Cont.)",
-            box: null,
+            box: "Time-Based Video",
             text: "Time-based multimedia video explorations and storyboards referencing asset folders BLENDERR and dumuk.",
             pg: "7"
           }
