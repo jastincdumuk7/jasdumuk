@@ -210,8 +210,9 @@
       margin-bottom: 6px;
     }
 
-    /* Table of Contents Header retains prominent size */
-    .toc-page .page-header-title {
+    /* Table of Contents & How to Reach Me Headers retain prominent size */
+    .toc-page .page-header-title,
+    .page-reach .page-header-title {
       font-size: 1.25rem;
       font-weight: 600;
       text-align: center;
@@ -426,9 +427,10 @@
       margin-top: 3px;
     }
 
-    /* Project 1 Custom Styles */
+    /* Project 1, 2 & 3 Header Art Styles */
     .uncanny-header-img {
       max-width: 62%;
+      max-height: 115px;
       height: auto;
       object-fit: contain;
       display: block;
@@ -696,6 +698,47 @@
       border: 0;
       display: block;
     }
+
+    .video-caption-bottom {
+      margin-top: 10px;
+    }
+
+    /* How to Reach Me Page */
+    .page-reach .page-body {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .page-reach .page-content,
+    .page-reach .page-content p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .page-reach .reach-link {
+      color: #0100ff;
+      text-decoration: none;
+    }
+
+    .page-reach .reach-link:hover {
+      text-decoration: underline;
+    }
+
+    .reachme-img {
+      max-width: 82%;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 14px auto 0 auto;
+      border: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
   </style>
 </head>
 <body>
@@ -849,6 +892,7 @@
       <div class="page page-quasi-ref" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 2 - Quasi-object</div>
+          <img src="images/QUASI%20OBJECT.png" alt="QUASI OBJECT" class="uncanny-header-img">
           <div class="quasi-ref-grid">
             <div class="quasi-ref-item">
               <img src="images/leftpingu.png" alt="Left Pingu">
@@ -902,9 +946,9 @@
       <div class="page" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 3 - Time Based Video</div>
-          <div class="image-placeholder-top">Media (2" x 1")</div>
+          <img src="images/TIME%20BASED%20VIDEO.png" alt="TIME BASED VIDEO" class="uncanny-header-img">
           <div class="page-content">
-            <p>Soon to be added</p>
+            <p>Originally I had this very trippy idea for this project, it consisted of a mix of real life video and animation. It was supposed to be about a monster in LA following a dog climbing up a tree but then the dog turns into a branch growing flowers. Eventually the tree becomes alive and turns into my sister getting abducted by aliens.</p>
           </div>
         </div>
         <div class="page-number">6</div>
@@ -928,6 +972,9 @@
               </iframe>
             </div>
           </section>
+          <div class="page-content video-caption-bottom">
+            <p>Since I realized I had a lot on my plate If I did the first project I decided to go for something much simpler. I knew I had some parts of an animation done that I did before about cats falling in love so I decided to add a little more to it. I also realized that I had a bunch. of videos saved on my camera and ipad so i mashed them all together with one of my current favorite songs.</p>
+          </div>
         </div>
         <div class="page-number">7</div>
       </div>
@@ -1001,14 +1048,15 @@
       </div>
 
       <!-- PAGE 14 (Spread 6 Left): How to Reach Me (Pg 10) -->
-      <div class="page" data-density="soft">
+      <div class="page page-reach" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">How to Reach Me</div>
           <div class="page-content">
-            <p>Feel free to reach out for collaborations, project inquiries, or design discussions!</p>
-            <p><strong>Email:</strong> student@art10c.edu</p>
-            <p><strong>Assets Directory:</strong> /BLENDERR /dumuk</p>
+            <p>Feel free to reach out for inquiries, collabs and more!</p>
+            <p>Email- <a href="mailto:Badooobum347@gmail.com" class="reach-link">Badooobum347@gmail.com</a></p>
+            <p>Instagram- @jaze.e3</p>
           </div>
+          <img src="images/REACHME.png" alt="Reach Me" class="reachme-img">
         </div>
         <div class="page-number">10</div>
       </div>
@@ -1155,8 +1203,8 @@
         });
       }
 
-      // Prevent page flips when interacting with interactive embeds (3D viewer, video)
-      document.querySelectorAll('model-viewer, .video-wrapper').forEach(el => {
+      // Prevent page flips when interacting with interactive embeds (3D viewer, video, links)
+      document.querySelectorAll('model-viewer, .video-wrapper, .reach-link').forEach(el => {
         ['pointerdown', 'mousedown', 'touchstart'].forEach(evtName => {
           el.addEventListener(evtName, (e) => {
             e.stopPropagation();
@@ -1211,14 +1259,14 @@
         project3: {
           left: {
             title: "Project 3 - Time Based Video",
-            box: "Media (2\" x 1\")",
-            text: "Soon to be added\nTime-based multimedia video explorations and storyboards.",
+            box: "TIME BASED VIDEO.png",
+            text: "Originally I had this very trippy idea for this project, it consisted of a mix of real life video and animation...",
             pg: "6"
           },
           right: {
             title: "Project 3 (Cont.)",
             box: "Time-Based Video",
-            text: "Time-based multimedia video explorations and storyboards referencing asset folders BLENDERR and dumuk.",
+            text: "Since I realized I had a lot on my plate If I did the first project I decided to go for something much simpler...",
             pg: "7"
           }
         },
@@ -1239,8 +1287,8 @@
         reach: {
           left: {
             title: "How to Reach Me",
-            box: "Image (2\" x 1\")",
-            text: "Feel free to reach out for collaborations, project inquiries, or design discussions!\nEmail: student@art10c.edu\nAssets: /BLENDERR /dumuk",
+            box: "REACHME.png",
+            text: "Feel free to reach out for inquiries, collabs and more!\nEmail- Badooobum347@gmail.com\nInstagram- @jaze.e3",
             pg: "10"
           },
           right: {
