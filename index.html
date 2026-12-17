@@ -584,17 +584,59 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Quasi-object (Final) 3D Model Viewer */
-    .page.page-quasi-final {
+    /* Shared 1cm side margins for full-width media spread pages */
+    .page.page-quasi-ref,
+    .page.page-quasi-final,
+    .page.page-project3-video {
       padding: 38px 1cm;
     }
 
+    .page.page-quasi-ref .page-header-title,
+    .page.page-quasi-ref .page-content,
     .page.page-quasi-final .page-header-title,
-    .page.page-quasi-final .page-content {
+    .page.page-quasi-final .page-content,
+    .page.page-project3-video .page-header-title,
+    .page.page-project3-video .page-content {
       padding-left: calc(44px - 1cm);
       padding-right: calc(44px - 1cm);
     }
 
+    /* Project 2 (Quasi-object) Reference 4-Up Strip */
+    .quasi-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      flex: 1;
+      min-height: 120px;
+      max-height: 240px;
+      margin: 4px 0 12px 0;
+      align-items: center;
+    }
+
+    .quasi-ref-item {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .quasi-ref-item img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      border: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    /* Quasi-object (Final) 3D Model Viewer */
     .model-container {
       flex: 1;
       min-height: 0;
@@ -623,6 +665,36 @@
       border: 1px solid rgba(1, 0, 255, 0.16);
       --poster-color: transparent;
       pointer-events: auto;
+    }
+
+    /* Project 3 (Cont.) YouTube Video Embed */
+    .video-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      padding: 0.75rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(1, 0, 255, 0.16);
+      background: #000;
+      pointer-events: auto;
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
   </style>
 </head>
@@ -774,10 +846,23 @@
       </div>
 
       <!-- PAGE 8 (Spread 3 Left): Project 2 - Quasi-object (Pg 4) -->
-      <div class="page" data-density="soft">
+      <div class="page page-quasi-ref" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 2 - Quasi-object</div>
-          <div class="image-placeholder-top">References (2" x 1")</div>
+          <div class="quasi-ref-grid">
+            <div class="quasi-ref-item">
+              <img src="images/leftpingu.png" alt="Left Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/backpingu.png" alt="Back Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/rightpingu.png" alt="Right Pingu">
+            </div>
+            <div class="quasi-ref-item">
+              <img src="images/frontpingu.png" alt="Front Pingu">
+            </div>
+          </div>
           <div class="page-content">
             <p><em>*References*</em></p>
             <p><strong>Proposal:</strong></p>
@@ -826,12 +911,23 @@
       </div>
 
       <!-- PAGE 11 (Spread 4 Right): Project 3 (Cont.) (Pg 7) -->
-      <div class="page" data-density="soft">
+      <div class="page page-project3-video" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">Project 3 (Cont.)</div>
           <div class="page-content">
             <p>Time-based multimedia video explorations and storyboards referencing asset folders <strong>BLENDERR</strong> and <strong>dumuk</strong>.</p>
           </div>
+          <section class="video-container">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/9i2SktthHDE"
+                title="Project 3 Time Based Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </section>
         </div>
         <div class="page-number">7</div>
       </div>
@@ -908,7 +1004,6 @@
       <div class="page" data-density="soft">
         <div class="page-body">
           <div class="page-header-title">How to Reach Me</div>
-          <div class="image-placeholder-top">Image (2" x 1")</div>
           <div class="page-content">
             <p>Feel free to reach out for collaborations, project inquiries, or design discussions!</p>
             <p><strong>Email:</strong> student@art10c.edu</p>
@@ -1060,10 +1155,10 @@
         });
       }
 
-      // Prevent page flips when interacting with the 3D model viewer
-      document.querySelectorAll('model-viewer').forEach(viewer => {
+      // Prevent page flips when interacting with interactive embeds (3D viewer, video)
+      document.querySelectorAll('model-viewer, .video-wrapper').forEach(el => {
         ['pointerdown', 'mousedown', 'touchstart'].forEach(evtName => {
-          viewer.addEventListener(evtName, (e) => {
+          el.addEventListener(evtName, (e) => {
             e.stopPropagation();
           });
         });
@@ -1102,7 +1197,7 @@
         project2: {
           left: {
             title: "Project 2 - Quasi-object",
-            box: "References (2\" x 1\")",
+            box: "4 Reference Views",
             text: "Proposal: For this project I decided to get inspiration from my Pingu keychain who kind of looks like a cowboy sheriff. Stop motion inspiration from Pingu.",
             pg: "4"
           },
@@ -1122,7 +1217,7 @@
           },
           right: {
             title: "Project 3 (Cont.)",
-            box: null,
+            box: "Time-Based Video",
             text: "Time-based multimedia video explorations and storyboards referencing asset folders BLENDERR and dumuk.",
             pg: "7"
           }
